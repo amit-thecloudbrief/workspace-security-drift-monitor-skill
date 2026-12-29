@@ -1,6 +1,6 @@
 # Google Workspace Security Posture & Drift Monitor (Open-Source Agent Skill)
 
-**Monitor your Google Workspace security posture against a customizable `security-baseline.yaml` on a schedule** in **Antigravity** or **Gemini Enterprise**. This 100% read-only open-source Agent Skill detects Super Admin sprawl, 2SV gaps, risky Admin Console policy changes, email authentication (SPF/DKIM/DMARC/MTA-STS) regressions, and upcoming default-on Google Workspace features, and writes SOC 2 / ISO 27001 evidence snapshots to a Google Sheet.
+**Automate CIS Google Workspace Benchmark security posture and configuration drift monitoring against a customizable `security-baseline.yaml`** in **Antigravity** or **Gemini Enterprise**. This 100% read-only open-source Agent Skill maps to **SOC 2 Type II (CC6.1, CC6.2, CC6.6, CC6.7, CC7.1, CC7.2)** and **ISO 27001 Annex A (A.8, A.9, A.12.4)**, detects Super Admin sprawl, 2SV gaps, risky Admin Console policy changes, email authentication (SPF/DKIM/DMARC/MTA-STS) regressions, and upcoming default-on Google Workspace features, and writes audit evidence snapshots to a Google Sheet.
 
 Works with **Antigravity**, **Gemini Enterprise**, **Claude Code**, **Codex**, and **Gemini CLI**.
 
@@ -80,8 +80,8 @@ No. It is 100% read-only by design and uses only read-only Admin SDK scopes (`ad
 ### Do I need Domain-Wide Delegation (DWD) for security drift monitoring?
 No. Standard Internal OAuth 2.0 with a read-only Custom Admin Role covers Directory and Admin Audit Log checks, with zero DWD.
 
-### How does this help with SOC 2 or ISO 27001 audits?
-Every scheduled run appends timestamped `PASS` / `DRIFT` rows to your `Security Drift Log` Google Sheet, giving auditors continuous evidence of privileged access reviews, 2SV monitoring, email security verification, and change management.
+### How does this map to the CIS Google Workspace Benchmark, SOC 2, and ISO 27001?
+Super Admin minimization and 2SV enforcement map to **SOC 2 CC6.1, CC6.2** and **ISO 27001 A.9**; OAuth, Drive sharing, and email authentication map to **SOC 2 CC6.6, CC6.7** and **ISO 27001 A.8**; Admin Audit Log drift monitoring maps to **SOC 2 CC7.1, CC7.2** and **ISO 27001 A.12.4**. Every scheduled run appends timestamped `PASS` / `DRIFT` evidence rows to your `Security Drift Log` Google Sheet.
 
 ---
 
