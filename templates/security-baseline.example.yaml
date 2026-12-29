@@ -1,0 +1,97 @@
+# Google Workspace Security Posture Baseline
+# Copy to security-baseline.yaml and tweak any threshold to match your org.
+# This skill is strictly read-only and never modifies Workspace settings.
+
+version: 1
+profile: "soc2_iso27001"           # essential | soc2_iso27001 | custom
+
+org:
+  domain: "example.com"
+  workspace_edition: "enterprise-standard"  # business-starter | business-standard | business-plus | enterprise-standard | enterprise-plus
+  drift_log_sheet_id: "REPLACE_WITH_GOOGLE_SHEET_ID"
+  drift_log_tab: "Security Drift Log"
+
+# ---------------------------------------------------------------------------
+# 1. Identity & Privileged Access
+# ---------------------------------------------------------------------------
+identity:
+  enabled: true
+  max_super_admins: 3              # Recommended: 2 to 4 (including dedicated break-glass)
+  approved_super_admins:
+    - "breakglass-admin@example.com"
+    - "it-director@example.com"
+  flag_unexpected_super_admins: true
+  max_inactive_days: 90            # Flag active accounts with no sign-in for N days
+  ignore_inactive_ous:
+    - "/Service Accounts"
+
+# ---------------------------------------------------------------------------
+# 2. 2-Step Verification (2SV) Coverage
+# ---------------------------------------------------------------------------
+two_step_verification:
+  enabled: true
+  require_100_pct_for_admins: true
+  min_enrollment_pct: 98           # Tweak to 100 for strict compliance
+  min_enforcement_pct: 95
+  exempt_ous:
+    - "/Service Accounts"
+
+# ---------------------------------------------------------------------------
+# 3. Admin Console Policy-Change Drift (Reports API)
+# ---------------------------------------------------------------------------
+admin_audit_watch:
+  enabled: true
+  lookback_days: 7
+  alert_on_events:
+    - "GRANT_ADMIN_PRIVILEGE"
+    - "ASSIGN_ROLE"
+    - "ADD_DOMAIN_WIDE_DELEGATION"
+    - "CHANGE_DOMAIN_WIDE_DELEGATION"
+    - "AUTHORIZE_API_CLIENT_ACCESS"
+    - "CHANGE_OAUTH_ACCESS_CONTROL"
+    - "CHANGE_APPLICATION_SETTING"
+  ignore_actors: []                # Optional: known IaC / automation admin emails
+
+# ---------------------------------------------------------------------------
+# 4. Email Authentication Posture (via The Cloud Brief MCP: check_email_auth)
+# ---------------------------------------------------------------------------
+email_auth:
+  enabled: true
+  domains:
+    - "example.com"
+  require_spf_pass: true
+  require_dkim: true
+  min_dmarc_policy: "reject"       # none | quarantine | reject
+  require_mta_sts: true
+  require_tls_rpt: true
+  require_bimi: false
+
+# ---------------------------------------------------------------------------
+# 5. Upcoming Default-On Google Changes (via The Cloud Brief MCP)
+# ---------------------------------------------------------------------------
+default_on_watch:
+  enabled: true
+  areas:                           # Leave empty [] to watch all Workspace areas
+    - "Gemini"
+    - "Drive"
+    - "Gmail"
+    - "Security"
+    - "Admin"
+
+# ---------------------------------------------------------------------------
+# 6. Documented Exceptions (Always require an expiry date)
+# ---------------------------------------------------------------------------
+exceptions:
+  - control: "two_step_verification"
+    target: "legacy-scanner@example.com"
+    reason: "Hardware scanner relay pending migration"
+    expires_on: "2027-02-28"
+    approved_by: "security@example.com"
+
+# ---------------------------------------------------------------------------
+# 7. Notifications & Evidence Reporting
+# ---------------------------------------------------------------------------
+notifications:
+  security_email: "security@example.com"
+  notify_on_pass: false            # Set true if you want a weekly all-green confirmation
+  notify_on_drift: true

@@ -1,0 +1,3 @@
+checked_at_utc,run_id,control,target,expected,actual,status,severity,notes
+2026-12-29T08:30:00Z,drift-example-001,identity.max_super_admins,example.com,"<= 3",2,PASS,INFO,"All 2 Super Admins match approved_super_admins"
+2026-12-29T08:30:05Z,drift-example-001,email_auth.min_dmarc_policy,example.com,reject,quarantine,DRIFT,HIGH,"DMARC policy downgraded from reject to quarantine"
